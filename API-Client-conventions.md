@@ -65,10 +65,13 @@ module AirbnbAPI
     end
   end
 
-  class WebhookHandler < Struct.new(:request, :params)
+  class WebhookHandler
+    attr_reader :request, :params
+
+    def initialize(request:, params:)
+      @request = request
+      @params = params
+    end
   end
 end
 ```
-
-**Note:** In Device Vendor repositories, we should drop the vendor name.
-Example: in Ayla repository, you would use `API::DeviceClient`
